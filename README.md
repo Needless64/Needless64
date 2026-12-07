@@ -445,6 +445,11 @@
     </section>
 
     <section class="section">
+      <h2 class="section-title">🤝 Notable Contributions</h2>
+      <div class="projects-grid" id="contributions-grid"></div>
+    </section>
+
+    <section class="section">
       <h2 class="section-title">🛠️ Tech Stack</h2>
       <div class="skills-grid" id="skills-grid"></div>
     </section>
@@ -574,6 +579,57 @@
       }
     ];
 
+    const contributions = [
+      {
+        rank: 1,
+        name: "HealthFirst-Pharmacy",
+        owner: "Dema-Akshay-Reddy",
+        tag: "healthtech",
+        desc: "AI-powered pharmacy inventory platform — FEFO SmartShelf, Holt-Winters demand forecasting (~75.7% accuracy), auto-categorisation, expiry/RTV workflows, supplier scorecards, inventory chat copilot. Built for ZENITH'25 HealthTech hackathon.",
+        tech: ["Python 3.12", "FastAPI", "SQLite WAL", "Chart.js", "Docker", "Cloudflare D1", "Holt-Winters/SES", "Pytest (49 tests)"],
+        meta: { language: "Python", updated: "Oct 2026", visibility: "public", stars: 0, forks: 0 },
+        impact: { complexity: 90, production: 80, testing: 85, security: 85, innovation: 92 },
+        url: "https://github.com/Dema-Akshay-Reddy/HealthFirst-Pharmacy",
+        myContribution: "Fixed FEFO dispensing test contract (expired batch handling); added Laya AI outlook to forecast page with editable order quantities"
+      },
+      {
+        rank: 2,
+        name: "mlrit-final",
+        owner: "pranaya1106",
+        tag: "fullstack",
+        desc: "MLRIT Chronicles — college digital newspaper with live news automation, Cloudflare Workers scraper pipeline, broadsheet redesign.",
+        tech: ["React", "TypeScript", "Cloudflare Workers", "Tailwind CSS"],
+        meta: { language: "TypeScript", updated: "2026", visibility: "public", stars: 0, forks: 0 },
+        impact: { complexity: 80, production: 75, testing: 60, security: 70, innovation: 75 },
+        url: "https://github.com/pranaya1106/mlrit-final",
+        myContribution: "Live news automation, Cloudflare Workers scraper pipeline, broadsheet redesign (5 merged PRs)"
+      },
+      {
+        rank: 3,
+        name: "aws-cloud-trek-2026",
+        owner: "hindujareddy27-web",
+        tag: "infra",
+        desc: "AWS Cloud Trek hackathon project — Kiro-themed dark chat widget redesign.",
+        tech: ["React", "AWS", "TypeScript"],
+        meta: { language: "TypeScript", updated: "2026", visibility: "public", stars: 0, forks: 0 },
+        impact: { complexity: 65, production: 70, testing: 50, security: 65, innovation: 70 },
+        url: "https://github.com/hindujareddy27-web/aws-cloud-trek-2026",
+        myContribution: "Redesigned chat widget as dark Kiro-themed panel (merged PR)"
+      },
+      {
+        rank: 4,
+        name: "Zignasa",
+        owner: "Abhiram-pro",
+        tag: "ai",
+        desc: "Shiny Zing chatbot — conversational AI with page slicing.",
+        tech: ["Python", "FastAPI", "LLM Integration"],
+        meta: { language: "Python", updated: "2025", visibility: "public", stars: 0, forks: 0 },
+        impact: { complexity: 70, production: 65, testing: 55, security: 60, innovation: 75 },
+        url: "https://github.com/Abhiram-pro/Zignasa",
+        myContribution: "Chatbot implementation, page slicing (2 PRs)"
+      }
+    ];
+
     const skills = [
       { name: "TypeScript", icon: "🔷", level: "Expert", color: "var(--cyan)" },
       { name: "React / Next.js", icon: "⚛️", level: "Expert", color: "var(--cyan)" },
@@ -606,6 +662,63 @@
 
     function renderDashboard() {
       document.getElementById('last-updated').textContent = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    function renderContributions() {
+      const grid = document.getElementById('contributions-grid');
+      grid.innerHTML = contributions.map(c => `
+        <article class="project-card" data-url="${c.url}">
+          <div class="project-header">
+            <span class="project-rank">#${c.rank}</span>
+            <div class="project-info">
+              <h3 class="project-name">
+                ${c.name}
+                <span class="project-tag tag-${c.tag}">${c.tag}</span>
+                <span class="project-tag tag-private" style="background: var(--purple); color: #1a1a2e;">Contributor</span>
+                ${c.meta.visibility === 'private' ? '<span class="project-tag tag-private">Private</span>' : ''}
+              </h3>
+              <p class="project-desc">${c.desc}</p>
+              <p class="project-desc" style="color: var(--accent); font-size: 0.8rem; font-style: italic;">My contribution: ${c.myContribution}</p>
+              <div class="tech-stack">
+                ${c.tech.map(t => `<span class="tech-tag">${t}</span>`).join('')}
+              </div>
+              <div class="project-meta">
+                <span class="meta-item">💻 ${c.meta.language}</span>
+                <span class="meta-item">📅 ${c.meta.updated}</span>
+                <span class="meta-item">👤 ${c.owner}</span>
+                <span class="meta-item">⭐ ${c.meta.stars}</span>
+              </div>
+            </div>
+          </div>
+          <div class="impact-section">
+            <div class="impact-title">Impact Metrics</div>
+            <div class="impact-bars">
+              ${Object.entries(c.impact).map(([key, val]) => `
+                <div class="impact-bar">
+                  <span class="impact-label">${key}</span>
+                  <div class="impact-track">
+                    <div class="impact-fill" style="width: 0%;" data-value="${val}"></div>
+                  </div>
+                  <span class="impact-value">${val}%</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      setTimeout(() => {
+        document.querySelectorAll('#contributions-grid .impact-fill').forEach(el => {
+          el.style.width = el.dataset.value + '%';
+        });
+      }, 100);
+
+      document.querySelectorAll('#contributions-grid .project-card').forEach(card => {
+        card.style.cursor = 'pointer';
+        card.addEventListener('click', () => {
+          window.open(card.dataset.url, '_blank');
+        });
+      });
     }
 
     function renderProjects() {
@@ -717,6 +830,7 @@
     function init() {
       renderDashboard();
       renderProjects();
+      renderContributions();
       renderSkills();
       renderTimeline();
       spawnCats();
