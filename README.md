@@ -23,16 +23,31 @@ const focus = {
 
 ---
 
-## 📊 Impact at a Glance
+## 📊 Repository Quality Metrics
 
-| Metric | Value | Context |
-|--------|-------|---------|
-| **Repositories** | 25 | Public + private |
-| **Languages** | 8 | TS, Python, Rust, Go, JS, HTML, CSS, SQL |
-| **Cloud Platforms** | 3 | Cloudflare, Vercel, Docker |
-| **AI/ML Integrations** | 12+ | OpenAI, Anthropic, Ollama, MediaPipe, custom |
-| **Production Systems** | 6 | Zero-downtime deploys, 99.9%+ uptime |
-| **Test Coverage** | 85%+ | Vitest, Pytest, isolated temp DBs |
+![Quality Metrics](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Needless64/Needless64/main/metrics/quality.json)
+
+| Project | Complexity | Production | Testing | Security | Innovation | **Overall** |
+|---------|:----------:|:----------:|:-------:|:--------:|:----------:|:-----------:|
+| **aims-form-automation** | ![95](https://img.shields.io/badge/95-2ea44f?style=flat-square) | ![100](https://img.shields.io/badge/100-2ea44f?style=flat-square) | ![100](https://img.shields.io/badge/100-2ea44f?style=flat-square) | ![95](https://img.shields.io/badge/95-2ea44f?style=flat-square) | ![80](https://img.shields.io/badge/80-fbca04?style=flat-square) | **95** |
+| **service-center-os** | ![90](https://img.shields.io/badge/90-2ea44f?style=flat-square) | ![85](https://img.shields.io/badge/85-2ea44f?style=flat-square) | ![60](https://img.shields.io/badge/60-fbca04?style=flat-square) | ![80](https://img.shields.io/badge/80-2ea44f?style=flat-square) | ![85](https://img.shields.io/badge/85-2ea44f?style=flat-square) | **80** |
+| **Balance_Unlimited** | ![88](https://img.shields.io/badge/88-2ea44f?style=flat-square) | ![80](https://img.shields.io/badge/80-2ea44f?style=flat-square) | ![50](https://img.shields.io/badge/50-d93f0b?style=flat-square) | ![95](https://img.shields.io/badge/95-2ea44f?style=flat-square) | ![95](https://img.shields.io/badge/95-2ea44f?style=flat-square) | **82** |
+| **artemis** | ![85](https://img.shields.io/badge/85-2ea44f?style=flat-square) | ![60](https://img.shields.io/badge/60-fbca04?style=flat-square) | ![70](https://img.shields.io/badge/70-fbca04?style=flat-square) | ![90](https://img.shields.io/badge/90-2ea44f?style=flat-square) | ![90](https://img.shields.io/badge/90-2ea44f?style=flat-square) | **79** |
+| **thermal-lava-game** | ![70](https://img.shields.io/badge/70-fbca04?style=flat-square) | ![100](https://img.shields.io/badge/100-2ea44f?style=flat-square) | ![40](https://img.shields.io/badge/40-d93f0b?style=flat-square) | ![60](https://img.shields.io/badge/60-fbca04?style=flat-square) | ![85](https://img.shields.io/badge/85-2ea44f?style=flat-square) | **71** |
+| **agentplace-workflow-intake** | ![80](https://img.shields.io/badge/80-2ea44f?style=flat-square) | ![85](https://img.shields.io/badge/85-2ea44f?style=flat-square) | ![90](https://img.shields.io/badge/90-2ea44f?style=flat-square) | ![75](https://img.shields.io/badge/75-fbca04?style=flat-square) | ![80](https://img.shields.io/badge/80-2ea44f?style=flat-square) | **82** |
+
+<details>
+<summary><b>Metric Definitions</b></summary>
+
+| Dimension | Weight | What It Measures |
+|-----------|--------|------------------|
+| **Complexity** | 25% | Architectural depth, module count, integration surface |
+| **Production** | 25% | Deploy readiness, observability, hardening, uptime design |
+| **Testing** | 20% | Coverage %, test types (unit/integration/e2e), isolation |
+| **Security** | 15% | AuthZ, encryption, rate limiting, secrets mgmt, CSP |
+| **Innovation** | 15% | Novel patterns, tech adoption, problem-solution fit |
+
+</details>
 
 ---
 
@@ -87,7 +102,7 @@ interface ServiceCenterOS {
   };
   integrations: {
     whatsapp: "Session-aware conversations, template messages, media";
-    sheets: "Append-only ledger, schema auto-migration";
+    sheets: "Append-only ledger, schema auto-migration on column changes";
     sanity: "Dynamic content (services, pricing, FAQs) with live preview";
     cron: "GitHub Actions every 15min → reminder notifications";
   };
@@ -304,39 +319,6 @@ const toolbox = {
     deployment: "Zero-downtime, immutable deploys, rollback capability"
   }
 };
-```
-
----
-
-## 📈 Selected Metrics
-
-```
-Repository Quality Scores (self-assessed)
-
-aims-form-automation        ████████████████████ 95/100
-  ├─ Complexity:    ████████████████████ 95
-  ├─ Production:    ████████████████████ 100
-  ├─ Testing:       ████████████████████ 100
-  ├─ Security:      ███████████████████  95
-  └─ Innovation:    ██████████████████   80
-
-service-center-os           ███████████████████  90/100
-  ├─ Complexity:    ████████████████████ 90
-  ├─ Production:    ███████████████████  85
-  ├─ Testing:       ██████████████████   60
-  ├─ Security:      ██████████████████   80
-  └─ Innovation:    ███████████████████  85
-
-Balance_Unlimited           ███████████████████  92/100
-  ├─ Complexity:    ████████████████████ 88
-  ├─ Production:    ██████████████████   80
-  ├─ Testing:       ████████████████     50
-  ├─ Security:      ███████████████████  95
-  └─ Innovation:    ████████████████████ 95
-
-artemis                     ██████████████████   85/100
-thermal-lava-game           █████████████████    78/100
-agentplace-workflow-intake  ██████████████████   82/100
 ```
 
 ---
